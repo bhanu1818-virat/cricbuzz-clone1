@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CricBuzz Clone</title>
+
+
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5}
+.header{background:#009270;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 30px;flex-wrap:wrap}
+nav ul{display:flex;gap:15px;list-style:none;padding:0}nav a{color:#fff;text-decoration:none}
+.breaking-news{background:#d32f2f;color:#fff;padding:10px}
+.hero{background:#0a7d62;color:#fff;padding:60px;text-align:center}
+.section{width:90%;margin:40px auto}.title{text-align:center;color:#009270}
+.cards,.news-container,.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card,.news-card,.team{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.news-card img{width:100%;height:180px;object-fit:cover}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #ddd;padding:10px}th{background:#009270;color:#fff}
+footer{background:#111;color:#fff;padding:30px}.footer-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+
+#ball-container{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}
+.cricket-ball{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ff6b6b,#a30000);box-shadow:0 0 10px rgba(0,0,0,.4)}
+.cricket-ball:before{content:'';position:absolute;left:17px;top:0;width:5px;height:40px;background:#fff}
+@keyframes throwBall{0%{transform:translateX(-80px) rotate(0)}50%{transform:translate(50vw,-120px) rotate(540deg)}100%{transform:translate(120vw,120px) rotate(1080deg);opacity:0}}
+
+</style>
+
+
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+<h2>CricBuzz</h2>
+</div>
+
+<nav>
+<ul>
+<li><a href="#">Live Scores</a></li>
+<li><a href="#">Schedule</a></li>
+<li><a href="#">News</a></li>
+<li><a href="#">Series</a></li>
+<li><a href="#">Teams</a></li>
+<li><a href="#">Videos</a></li>
+<li><a href="#">Rankings</a></li>
+</ul>
+</nav>
+
+<div class="search-box">
+<input type="text" placeholder="Search Team or Player">
+<button>
+<i class="fa fa-search"></i>
+</button>
+</div>
+
+</header>
+
+<!-- BREAKING NEWS -->
+
+<section class="breaking-news">
+
+<marquee>
+🏏 India beat Australia by 5 wickets |
+🔥 Virat Kohli scores century |
+🏆 IPL 2026 auction updates |
+🌍 World Cup fixtures released
+</marquee>
+
+</section>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Live Cricket Scores & News</h1>
+
+<p>
+Get live cricket scores,
+match schedules,
+latest cricket news,
+ICC rankings and player statistics.
+</p>
+
+<button>Explore Now</button>
+
+</div>
+
+</section>
+
+<!-- LIVE MATCHES -->
+
+<section class="section">
+
+<h2 class="title">Live Matches</h2>
+
+<div class="cards">
+
+<div class="card live">
+
+<span class="live-tag">LIVE</span>
+
+<h3>India vs Australia</h3>
+
+<p>India 245/5 (43.2)</p>
+
+<p>Kohli 91*</p>
+
+<p>Need 36 runs in 40 balls</p>
+
+<button>Scorecard</button>
+
+</div>
+
+<div class="card live">
+
+<span class="live-tag">LIVE</span>
+
+<h3>England vs Pakistan</h3>
+
+<p>Pakistan 190/7</p>
+
+<p>Target 275</p>
+
+<p>34 overs completed</p>
+
+<button>Scorecard</button>
+
+</div>
+
+<div class="card live">
+
+<span class="live-tag">LIVE</span>
+
+<h3>South Africa vs NZ</h3>
+
+<p>NZ 312/8</p>
+
+<p>50 overs</p>
+
+<p>SA batting</p>
+
+<button>Scorecard</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- UPCOMING MATCHES -->
+
+<section class="section">
+
+<h2 class="title">Upcoming Matches</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>India vs England</h3>
+
+<p>Tomorrow</p>
+
+<p>7:30 PM</p>
+
+<p>Mumbai</p>
+
+</div>
+
+<div class="card">
+
+<h3>Australia vs Pakistan</h3>
+
+<p>July 20</p>
+
+<p>2:00 PM</p>
+
+<p>Sydney</p>
+
+</div>
+
+<div class="card">
+
+<h3>South Africa vs NZ</h3>
+
+<p>July 22</p>
+
+<p>5:00 PM</p>
+
+<p>Cape Town</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- NEWS -->
+
+<section class="section">
+
+<h2 class="title">Latest News</h2>
+
+<div class="news-container">
+
+<div class="news-card">
+
+<img src="https://picsum.photos/400/200?1">
+
+<h3>Virat Kohli scores another century</h3>
+
+<p>
+Virat continues his excellent form
+with a match-winning hundred.
+</p>
+
+<a href="#">Read More</a>
+
+</div>
+
+<div class="news-card">
+
+<img src="https://picsum.photos/400/200?2">
+
+<h3>IPL 2026 Auction Updates</h3>
+
+<p>
+Big franchises expected to spend heavily
+on star all-rounders.
+</p>
+
+<a href="#">Read More</a>
+
+</div>
+
+<div class="news-card">
+
+<img src="https://picsum.photos/400/200?3">
+
+<h3>World Cup Fixtures Released</h3>
+
+<p>
+ICC announces full schedule
+for upcoming tournament.
+</p>
+
+<a href="#">Read More</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TEAMS -->
+
+<section class="section">
+
+<h2 class="title">Popular Teams</h2>
+
+<div class="team-grid">
+
+<div class="team">🇮🇳 India</div>
+<div class="team">🇦🇺 Australia</div>
+<div class="team">🏴 England</div>
+<div class="team">🇵🇰 Pakistan</div>
+<div class="team">🇿🇦 South Africa</div>
+<div class="team">🇳🇿 New Zealand</div>
+<div class="team">🇱🇰 Sri Lanka</div>
+<div class="team">🇧🇩 Bangladesh</div>
+
+</div>
+
+</section>
+
+<!-- ICC RANKINGS -->
+
+<section class="section">
+
+<h2 class="title">ICC ODI Rankings</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Rank</th>
+<th>Team</th>
+<th>Rating</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td>India</td>
+<td>124</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Australia</td>
+<td>121</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>England</td>
+<td>117</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>South Africa</td>
+<td>112</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>New Zealand</td>
+<td>108</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- VIDEOS -->
+
+<section class="section">
+
+<h2 class="title">Featured Videos</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>India Highlights</h3>
+<p>Watch Match Highlights</p>
+</div>
+
+<div class="card">
+<h3>Top 10 Sixes</h3>
+<p>Best Shots of Week</p>
+</div>
+
+<div class="card">
+<h3>IPL Moments</h3>
+<p>Top IPL Finishes</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-container">
+
+<div>
+
+<h3>CricBuzz</h3>
+
+<p>
+Your cricket destination for live scores,
+news and rankings.
+</p>
+
+</div>
+
+<div>
+
+<h3>Quick Links</h3>
+
+<ul>
+<li>Home</li>
+<li>News</li>
+<li>Schedule</li>
+<li>Rankings</li>
+</ul>
+
+</div>
+
+<div>
+
+<h3>Follow Us</h3>
+
+<i class="fab fa-facebook"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-twitter"></i>
+<i class="fab fa-youtube"></i>
+
+</div>
+
+</div>
+
+<p class="copyright">
+© 2026 CricBuzz Clone
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+
+<div id="ball-container"></div>
+<script>
+const c=document.getElementById('ball-container');
+function ball(){const b=document.createElement('div');b.className='cricket-ball';b.style.top=(Math.random()*300)+'px';b.style.animation='throwBall '+(3+Math.random()*2)+'s linear forwards';c.appendChild(b);setTimeout(()=>b.remove(),5000);}
+setInterval(ball,900);
+</script>
+</body>
+</html>
